@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Will You Be My Valentine?</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #ffd6e7 0%, #fff0f5 50%, #ffe4e9 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .landing {
+            display: block;
+        }
+
+        .landing.hidden {
+            display: none;
+        }
+
+        .link-display-page {
+            display: none;
+        }
+
+        .link-display-page.active {
+            display: block;
+        }
+
+        .question {
+            display: none;
+        }
+
+        .question.active {
+            display: block;
+        }
+
+        .link-box {
+            background: white;
+            padding: 20px;
+            border: 2px solid #ff69b4;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 14px;
+            word-break: break-all;
+            color: #333;
+        }
+
+        .copy-btn, .share-btn {
+            background: linear-gradient(135deg, #ff69b4, #c41e3a);
+            color: white;
+            padding: 12px 30px;
+            font-size: 1rem;
+            margin: 10px 5px;
+        }
+
+        .copy-btn:hover, .share-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(196, 30, 58, 0.3);
+        }
+
+        .back-btn {
+            background: white;
+            color: #c41e3a;
+            border: 2px solid #c41e3a;
+            padding: 12px 30px;
+            font-size: 1rem;
+            margin-top: 15px;
+        }
+
+        .back-btn:hover {
+            background: #ffe4e9;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: #c41e3a;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #c41e3a;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        p {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        input {
+            flex: 1;
+            padding: 15px 20px;
+            font-size: 1rem;
+            border: 2px solid #ff69b4;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #c41e3a;
+            box-shadow: 0 0 15px rgba(196, 30, 58, 0.3);
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Quicksand', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .create-btn {
+            background: linear-gradient(135deg, #ff69b4, #c41e3a);
+            color: white;
+        }
+
+        .create-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(196, 30, 58, 0.4);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            position: relative;
+            min-height: 80px;
+            flex-wrap: wrap;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #ff69b4, #c41e3a);
+            color: white;
+            padding: 20px 50px;
+            font-size: 1.2rem;
+            position: relative;
+            z-index: 100;
+            box-shadow: 0 5px 15px rgba(196, 30, 58, 0.3);
+        }
+
+        .yes-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(196, 30, 58, 0.5);
+        }
+
+        .no-btn {
+            background: white;
+            color: #c41e3a;
+            border: 2px solid #c41e3a;
+            padding: 20px 50px;
+            font-size: 1.2rem;
+            position: relative;
+            z-index: 50;
+        }
+
+        .no-btn:hover {
+            background: #ffe4e9;
+        }
+
+        .success {
+            display: none;
+        }
+
+        .success.show {
+            display: block;
+            animation: celebrate 0.6s ease-out;
+        }
+
+        @keyframes celebrate {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .success h2 {
+            font-size: 3rem;
+            color: #c41e3a;
+            margin-bottom: 20px;
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, #ff69b4, #c41e3a);
+            color: white;
+            padding: 15px 40px;
+            font-size: 1rem;
+        }
+
+        .reset-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(196, 30, 58, 0.3);
+        }
+
+        .name-highlight {
+            color: #ff69b4;
+            font-style: italic;
+        }
+
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            font-size: 2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HOME PAGE - Ask for the person's name -->
+        <div class="landing" id="landing">
+            <h1> Valentine's Ask </h1>
+            <p>Enter the name of the person you want to ask to be your Valentine</p>
+            <div class="input-wrapper">
+                <input type="text" id="nameInput" placeholder="Enter their name...">
+                <button class="create-btn" onclick="createLink()">Create Link</button>
+            </div>
+        </div>
+
+        <!-- WELCOME PAGE - Ask them to be your Valentine -->
+        <div class="question" id="question">
+            <h2>Will you be my Valentine, <span class="name-highlight" id="personName"></span>?</h2>
+            <p>Choose wisely... </p>
+            
+            <div class="button-group" id="buttonGroup">
+                <button class="yes-btn" id="yesBtn" onclick="clickYes()">Yes! 💕</button>
+                <button class="no-btn" id="noBtn" onclick="clickNo()">No</button>
+            </div>
+
+            <div class="success" id="success">
+                <h2>Yay! </h2>
+                <p>You've made me the happiest person!</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let noClickCount = 0;
+        let currentLink = '';
+
+        function createLink() {
+            const name = document.getElementById('nameInput').value.trim();
+            if (name) {
+                const baseUrl = window.location.href.split('?')[0];
+                currentLink = baseUrl + '?to=' + encodeURIComponent(name);
+                window.history.pushState({}, '', currentLink);
+                showQuestion(name);
+            } else {
+                alert('Please enter a name');
+            }
+        }
+
+        function showQuestion(name) {
+            document.getElementById('landing').classList.add('hidden');
+            document.getElementById('question').classList.add('active');
+            document.getElementById('personName').textContent = name;
+            noClickCount = 0;
+            
+            // Reset button styles
+            const yesBtn = document.getElementById('yesBtn');
+            yesBtn.style.transform = 'scale(1)';
+            yesBtn.style.fontSize = '1.2rem';
+        }
+
+        function copyLink() {
+            navigator.clipboard.writeText(currentLink).then(function() {
+                alert('✅ Link copied to clipboard!');
+            }).catch(function(err) {
+                const textArea = document.createElement('textarea');
+                textArea.value = currentLink;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                alert('✅ Link copied to clipboard!');
+            });
+        }
+
+        function shareLink() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Valentine\'s Ask',
+                    text: 'Someone wants to ask you something special!',
+                    url: currentLink,
+                });
+            } else {
+                copyLink();
+            }
+        }
+
+        function clickYes() {
+            document.getElementById('buttonGroup').style.display = 'none';
+            document.getElementById('success').classList.add('show');
+            createConfetti();
+        }
+
+        function clickNo() {
+            noClickCount++;
+            const yesBtn = document.getElementById('yesBtn');
+            const scale = 1 + (noClickCount * 0.5);
+            
+            yesBtn.style.transform = 'scale(' + scale + ')';
+            yesBtn.style.fontSize = (1.2 + noClickCount * 0.4) + 'rem';
+
+            // If button gets too big, show success
+            if (scale > 4) {
+                document.getElementById('buttonGroup').style.display = 'none';
+                document.getElementById('success').classList.add('show');
+                createConfetti();
+            }
+        }
+
+        function createConfetti() {
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.textContent = ['💕', '💖', '💗', '💝', '✨'][Math.floor(Math.random() * 5)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '0px';
+                confetti.style.animation = 'fall ' + (2 + Math.random()) + 's linear forwards';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 3000);
+            }
+        }
+
+        const style = document.createElement('style');
+        style.innerHTML = '@keyframes fall { to { transform: translateY(100vh) rotate(360deg); opacity: 0; } }';
+        document.head.appendChild(style);
+
+        // Check URL on load
+        window.addEventListener('load', function() {
+            const params = new URLSearchParams(window.location.search);
+            const name = params.get('to');
+            if (name) {
+                showQuestion(decodeURIComponent(name));
+            }
+            
+            // Allow Enter key to create link
+            document.getElementById('nameInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') createLink();
+            });
+        });
+    </script>
+</body>
+</html>
